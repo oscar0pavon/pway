@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "cursor_shape_protocol.h"
+#include "pointer_constraints.h"
+#include "relative_pointer.h"
 #include "pway.h"
 #include "wayland.h"
 
@@ -37,6 +39,44 @@ void init_cursor_shape_protocol(){
     wp_cursor_shape_manager_v1_get_pointer(wayland.cursor_shape_manager,
         wayland.pointer);
 
+}
+
+static void relative_motion(void *data, struct zwp_relative_pointer_v1 *relative,
+                            uint32_t time_high, uint32_t time_low,
+                            wl_fixed_t dx, wl_fixed_t dy,
+                            wl_fixed_t dx_unaccel, wl_fixed_t dy_unaccel) {
+  pway->mouse_delta(wl_fixed_to_double(dx_unaccel), wl_fixed_to_double(dy_unaccel));
+}
+
+static const struct zwp_relative_pointer_v1_listener relative_pointer_listener = {
+  .relative_motion = relative_motion,
+};
+
+//the compositor holds the pointer still while locked and sends only relative
+//motion, so the cursor can not leave the window. no-op without the protocols
+void pway_lock_pointer(){
+  if(wayland.locked_pointer || !wayland.pointer_constraints ||
+      !wayland.relative_pointer_manager)
+    return;
+
+  wayland.locked_pointer = zwp_pointer_constraints_v1_lock_pointer(
+      wayland.pointer_constraints, wayland.wayland_surface, wayland.pointer, NULL,
+      ZWP_POINTER_CONSTRAINTS_V1_LIFETIME_ONESHOT);
+
+  wayland.relative_pointer = zwp_relative_pointer_manager_v1_get_relative_pointer(
+      wayland.relative_pointer_manager, wayland.pointer);
+  zwp_relative_pointer_v1_add_listener(wayland.relative_pointer,
+      &relative_pointer_listener, NULL);
+}
+
+void pway_unlock_pointer(){
+  if(!wayland.locked_pointer)
+    return;
+
+  zwp_relative_pointer_v1_destroy(wayland.relative_pointer);
+  zwp_locked_pointer_v1_destroy(wayland.locked_pointer);
+  wayland.relative_pointer = NULL;
+  wayland.locked_pointer = NULL;
 }
 
 static void pointer_handle_enter(void *data, struct wl_pointer *pointer,

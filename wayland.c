@@ -135,6 +135,16 @@ void register_global(void *data, Registry *registry, uint32_t name_id,
     way->cursor_shape_manager = wl_registry_bind(registry, name_id, 
         &wp_cursor_shape_manager_v1_interface, 1);
 
+  } else if ( is_registry_name(interface_name, zwp_pointer_constraints_v1_interface.name)){
+
+    way->pointer_constraints = wl_registry_bind(registry, name_id,
+        &zwp_pointer_constraints_v1_interface, 1);
+
+  } else if ( is_registry_name(interface_name, zwp_relative_pointer_manager_v1_interface.name)){
+
+    way->relative_pointer_manager = wl_registry_bind(registry, name_id,
+        &zwp_relative_pointer_manager_v1_interface, 1);
+
   }
 
 }

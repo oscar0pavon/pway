@@ -3,6 +3,8 @@
 
 #include "xdg_protocol.h"
 #include "cursor_shape_protocol.h"
+#include "pointer_constraints.h"
+#include "relative_pointer.h"
 
 #include <stdbool.h>
 #include <sys/poll.h>
@@ -33,6 +35,10 @@ typedef struct PWayland{
     struct wp_cursor_shape_manager_v1 *cursor_shape_manager;
     struct wp_cursor_shape_device_v1 *cursor_shape_device;
     struct wl_shm *shm;
+    struct zwp_pointer_constraints_v1 *pointer_constraints;
+    struct zwp_relative_pointer_manager_v1 *relative_pointer_manager;
+    struct zwp_relative_pointer_v1 *relative_pointer;
+    struct zwp_locked_pointer_v1 *locked_pointer;
 }PWayland;
 
 

@@ -45,4 +45,8 @@ void pway_set_text_cursor();
 
 void pway_set_default_cursor();
 
+void pway_lock_pointer();
+
+void pway_unlock_pointer();
+
 #endif

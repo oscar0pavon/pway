@@ -57,6 +57,7 @@ static void default_update_keys(void){}
 static void default_click(void){}
 static void default_click_release(void){}
 static void default_update_mouse(void){}
+static void default_mouse_delta(float dx, float dy){}
 
 static char no_text[] = "";
 
@@ -79,6 +80,7 @@ static void set_default_callbacks(){
   pway->click = default_click;
   pway->click_release = default_click_release;
   pway->update_mouse = default_update_mouse;
+  pway->mouse_delta = default_mouse_delta;
   pway->get_text = default_get_text;
 
 }

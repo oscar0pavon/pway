@@ -36,6 +36,9 @@ typedef struct PWay{
   //every one after it
   void (*key)(uint32_t key_code, uint32_t state);
 
+  //motion in surface pixels while the pointer is locked by pway_lock_pointer()
+  void (*mouse_delta)(float dx, float dy);
+
 }PWay;
 
 PWay* pway_init();
