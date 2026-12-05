@@ -1,3 +1,4 @@
+#include "log.h"
 #include "wayland.h"
 #include "cursor_shape_protocol.h"
 #include "keyboard.h"
@@ -65,7 +66,7 @@ void configure_window(void* data, struct xdg_toplevel* window, int width,
 }
 
 void handle_exit(void *data, struct xdg_toplevel* window){
-  printf("Request close window\n");
+  PWAY_DEBUG_LOG("Request close window\n");
   pway->exit();
 }
 
@@ -226,7 +227,7 @@ bool init_wayland() {
 
   configure_data();
 
-  printf("Waynland initialized\n");
+  PWAY_DEBUG_LOG("Waynland initialized\n");
 
 
 

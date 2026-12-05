@@ -1,3 +1,4 @@
+#include "log.h"
 #include "copy_paste.h"
 #include "primary_selection.h"
 #include "wayland.h"
@@ -19,13 +20,13 @@ void pway_update_wayland_paste_events(){
 
 void pway_can_paste(){
   if( pway->fds[3].revents & POLLIN){
-    printf("pasting event\n");
+    PWAY_DEBUG_LOG("pasting event\n");
     char buffer[1024];
     ssize_t n = read(pway->paste_fds[0], buffer, sizeof(buffer) - 1);
     if (n > 0) {
         buffer[n] = '\0';
         pway->input(buffer, n);
-        printf("Received: %s\n", buffer);
+        PWAY_DEBUG_LOG("Received: %s\n", buffer);
     } else if (n == 0) {
         pway->fds[3].fd = -1; // Stop polling paste FD
         close(pway->paste_fds[0]);
@@ -73,5 +74,5 @@ void pway_paste(bool is_primary){
   pway->fds[3].fd = pway->paste_fds[0];
 
   
-  printf("pway pasting\n");
+  PWAY_DEBUG_LOG("pway pasting\n");
 }

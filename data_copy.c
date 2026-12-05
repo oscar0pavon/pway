@@ -1,3 +1,4 @@
+#include "log.h"
 #include "data_copy.h"
 
 #include <stdint.h>
@@ -21,14 +22,14 @@ void copy_data_to_fd(const char* mime_type, int32_t fd){
     char* my_selection = pway->get_text(); 
 
     if(my_selection){
-      printf("primary selection: %s\n",my_selection);
+      PWAY_DEBUG_LOG("primary selection: %s\n",my_selection);
 
       write(fd, my_selection, strlen(my_selection));
     }
 
   }
   close(fd);
-  printf("send data to clipboard\n");
+  PWAY_DEBUG_LOG("send data to clipboard\n");
 
 }
 
@@ -58,7 +59,7 @@ static void data_source_handle_send(void *data, struct wl_data_source *source,
 static void data_source_handle_cancelled(void *data, struct wl_data_source *source) {
     // Fired when someone else copies something new; clean up your source here
     wl_data_source_destroy(source);
-    printf("cancelled clipboard\n");
+    PWAY_DEBUG_LOG("cancelled clipboard\n");
 }
 
 static const struct wl_data_source_listener data_source_listener = {
@@ -98,7 +99,7 @@ void pway_primary_copy(){
 
   wl_display_flush(wayland.display);
 
-  printf("perfomed primary copy\n");
+  PWAY_DEBUG_LOG("perfomed primary copy\n");
   
 }
 

@@ -1,3 +1,4 @@
+#include "log.h"
 #include "keyboard.h"
 #include "copy_paste.h"
 #include "pway.h"
@@ -81,12 +82,12 @@ void handle_key_sym(xkb_keysym_t sym){
 
   if(ctrl_pressed && shift_pressed){
     if(sym == XKB_KEY_V){
-      printf("Paste from clipboard\n");
+      PWAY_DEBUG_LOG("Paste from clipboard\n");
       pway_paste(false);
       return;
     }else if(sym == XKB_KEY_C) {
       perform_copy(main_keyboard.last_input_serial);
-      printf("Copy to clipboard\n");
+      PWAY_DEBUG_LOG("Copy to clipboard\n");
       return;
     }
   }

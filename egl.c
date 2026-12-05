@@ -1,3 +1,4 @@
+#include "log.h"
 #include "egl.h"
 #include <wayland-egl-core.h>
 #include <EGL/egl.h>
@@ -124,6 +125,6 @@ void init_egl(){
 
   
 
-  printf("EGL initialized successfully\n");
+  PWAY_DEBUG_LOG("EGL initialized successfully\n");
 }
 
